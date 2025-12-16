@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>消费者权益保护法 - 普法宣传平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #9ca3af;
+            --accent-color: #d97706;
+            --bg-color: #f9fafb;
+            --text-color: #1f2937;
+            --light-blue: #dbeafe;
+            --light-brown: #f5f5dc;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            background-color: var(--light-blue);
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background-color: var(--primary-color);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            z-index: 1;
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background-color: var(--secondary-color);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--light-blue);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #1d4ed8);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background-color: #f3f4f6;
+            border-radius: 10px;
+        }
+        
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            border-top-right-radius: 0;
+        }
+        
+        .ai-message {
+            background-color: white;
+            color: var(--text-color);
+            margin-right: auto;
+            border-top-left-radius: 0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accent:hover {
+            background-color: #b45309;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: auto;
+                padding: 6rem 0 3rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .desktop-nav {
+                display: flex;
+            }
+            
+            .mobile-nav {
+                display: none;
+            }
+        }
+        
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+        
+        /* 打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid var(--accent-color);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-color) }
+        }
+        
+        /* 权益受损评估工具样式 */
+        .assessment-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .assessment-form input,
+        .assessment-form select,
+        .assessment-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .assessment-form input:focus,
+        .assessment-form select:focus,
+        .assessment-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .step-title {
+            font-size: 0.875rem;
+            color: var(--secondary-color);
+            transition: color 0.3s ease;
+        }
+        
+        .step.active .step-title,
+        .step.completed .step-title {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: -1;
+        }
+        
+        .step:first-child .step-line {
+            display: none;
+        }
+        
+        .step.completed .step-line {
+            background-color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="sticky-nav py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/e3c5e916245631dce6bc3de055752a6e~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1781429305&x-signature=NMNLiqjicfZZqmZMMyu1Ygx8klM%3D" alt="Logo" class="h-10 w-10 mr-3">
+                <span class="text-xl font-bold text-gray-800">消费者权益保护法</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <div class="desktop-nav">
+                <ul class="flex space-x-8">
+                    <li><a href="#home" class="nav-link text-gray-700 hover:text-blue-600">首页</a></li>
+                    <li><a href="#rights" class="nav-link text-gray-700 hover:text-blue-600">权益解读</a></li>
+                    <li><a href="#guide" class="nav-link text-gray-700 hover:text-blue-600">维权指南</a></li>
+                    <li><a href="#assessment" class="nav-link text-gray-700 hover:text-blue-600">权益评估</a></li>
+                    <li><a href="#consultation" class="nav-link text-gray-700 hover:text-blue-600">在线咨询</a></li>
+                    <li><a href="#community" class="nav-link text-gray-700 hover:text-blue-600">用户社区</a></li>
+                </ul>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <div class="mobile-nav">
+                <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 h-full w-3/4 bg-white shadow-lg z-50 p-5">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/e3c5e916245631dce6bc3de055752a6e~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1781429305&x-signature=NMNLiqjicfZZqmZMMyu1Ygx8klM%3D" alt="Logo" class="h-8 w-8 mr-2">
+                    <span class="text-lg font-bold text-gray-800">消费者权益保护法</span>
+                </div>
+                <button id="close-menu" class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <ul class="space-y-4">
+                <li><a href="#home" class="block py-2 text-gray-700 hover:text-blue-600">首页</a></li>
+                <li><a href="#rights" class="block py-2 text-gray-700 hover:text-blue-600">权益解读</a></li>
+                <li><a href="#guide" class="block py-2 text-gray-700 hover:text-blue-600">维权指南</a></li>
+                <li><a href="#assessment" class="block py-2 text-gray-700 hover:text-blue-600">权益评估</a></li>
+                <li><a href="#consultation" class="block py-2 text-gray-700 hover:text-blue-600">在线咨询</a></li>
+                <li><a href="#community" class="block py-2 text-gray-700 hover:text-blue-600">用户社区</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero-section flex items-center justify-center">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content container mx-auto px-4 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 typewriter">消费者权益保护法</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">了解您的权利，学会保护自己，做明智的消费者</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#rights" class="btn-secondary">
+                    <i class="fas fa-book-open mr-2"></i>了解权益
+                </a>
+                <a href="#assessment" class="btn-accent">
+                    <i class="fas fa-shield-alt mr-2"></i>权益评估
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 权益解读区域 -->
+    <section id="rights" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">消费者九大权利</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 权利卡片 1 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">安全保障权</h3>
+                    <p class="text-gray-600">消费者在购买、使用商品和接受服务时享有人身、财产安全不受损害的权利。经营者应当保证其提供的商品或服务符合保障人身、财产安全的要求。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('安全保障权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 2 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-info-circle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">知悉真情权</h3>
+                    <p class="text-gray-600">消费者有权知悉商品或服务的真实情况，包括价格、产地、生产者、用途、性能、规格、等级等信息。经营者应当提供真实、全面的商品信息。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('知悉真情权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 3 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-pointer text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">自主选择权</h3>
+                    <p class="text-gray-600">消费者有权自主选择商品或服务，有权自主决定购买或者不购买任何一种商品、接受或者不接受任何一项服务。经营者不得强制交易或搭售商品。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('自主选择权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 4 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 0.6s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-balance-scale text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">公平交易权</h3>
+                    <p class="text-gray-600">消费者在购买商品或接受服务时，有权获得质量保障、价格合理、计量正确等公平交易条件，有权拒绝经营者的强制交易行为。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('公平交易权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 5 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 0.8s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">依法求偿权</h3>
+                    <p class="text-gray-600">消费者因购买、使用商品或接受服务受到人身、财产损害的，享有依法获得赔偿的权利。经营者应当承担相应的赔偿责任。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('依法求偿权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 6 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 1s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">依法结社权</h3>
+                    <p class="text-gray-600">消费者享有依法成立维护自身合法权益的社会组织的权利。消费者协会和其他消费者组织是依法成立的对商品和服务进行社会监督的保护消费者合法权益的社会组织。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('依法结社权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 7 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 1.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">求教获知权</h3>
+                    <p class="text-gray-600">消费者享有获得有关消费和消费者权益保护方面的知识的权利。消费者应当努力掌握所需商品或者服务的知识和使用技能，正确使用商品，提高自我保护意识。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('求教获知权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 8 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 1.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">维护尊严权</h3>
+                    <p class="text-gray-600">消费者在购买、使用商品和接受服务时，享有人格尊严、民族风俗习惯得到尊重的权利，享有个人信息依法得到保护的权利。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('维护尊严权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 权利卡片 9 -->
+                <div class="card bg-white rounded-lg shadow-md p-6 fade-in" style="transition-delay: 1.6s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">监督批评权</h3>
+                    <p class="text-gray-600">消费者有权对商品和服务以及保护消费者权益工作进行监督。消费者有权检举、控告侵害消费者权益的行为和国家机关及其工作人员在保护消费者权益工作中的违法失职行为。</p>
+                    <div class="mt-4">
+                        <button class="text-blue-600 hover:text-blue-800 font-medium flex items-center" onclick="showRightDetail('监督批评权')">
+                            查看详情 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 权益知识图谱 -->
+            <div class="mt-16 text-center fade-in">
+                <h3 class="text-2xl font-semibold mb-6">消费者权益知识图谱</h3>
+                <div class="max-w-4xl mx-auto">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/c1e48f7d540545d098dbdbdc22cf07c2~tplv-a9rns2rl98-image.image?rcl=2025121617281544A347655B2AD6546A5D&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1768469341&x-signature=KueDB9bVFYASJPWfmMr9f3ZP9QA%3D" alt="消费者权益知识图谱" class="w-full rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 维权指南区域 -->
+    <section id="guide" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">维权指南</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 常见侵权场景 -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6">常见侵权场景识别</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-medium mb-3 flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-500 mr-3"></i>
+                                虚假宣传
+                            </h4>
+                            <p class="text-gray-600 mb-4">经营者对商品或服务作虚假或者引人误解的宣传，误导消费者购买。</p>
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-yellow-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-yellow-700">
+                                            常见表现：夸大产品功效、虚构产品认证、伪造用户评价等。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-medium mb-3 flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-500 mr-3"></i>
+                                质量不合格
+                            </h4>
+                            <p class="text-gray-600 mb-4">商品或服务不符合质量标准，存在缺陷或安全隐患。</p>
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-yellow-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-yellow-700">
+                                            常见表现：产品破损、功能失效、材料劣质、服务态度恶劣等。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-medium mb-3 flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-500 mr-3"></i>
+                                价格欺诈
+                            </h4>
+                            <p class="text-gray-600 mb-4">经营者在价格方面实施欺诈行为，损害消费者利益。</p>
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-yellow-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-yellow-700">
+                                            常见表现：虚假折扣、两套价格、模糊标价、强制加价等。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h4 class="text-xl font-medium mb-3 flex items-center">
+                                <i class="fas fa-exclamation-circle text-red-500 mr-3"></i>
+                                售后服务缺失
+                            </h4>
+                            <p class="text-gray-600 mb-4">经营者不履行或不完全履行售后服务义务。</p>
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-info-circle text-yellow-400"></i>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-yellow-700">
+                                            常见表现：拒绝退换货、拖延维修、收取不合理费用等。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 维权流程指引 -->
+                <div class="fade-in" style="transition-delay: 0.3s;">
+                    <h3 class="text-2xl font-semibold mb-6">投诉举报流程指引</h3>
+                    
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <div class="space-y-8">
+                            <div class="process-step">
+                                <h4 class="text-xl font-medium mb-2">第一步：收集证据</h4>
+                                <p class="text-gray-600">收集与侵权行为相关的所有证据，包括购物小票、发票、聊天记录、产品照片、视频等。</p>
+                                <div class="mt-3 bg-blue-50 p-4 rounded-md">
+                                    <h5 class="font-medium text-blue-700 mb-2">证据收集清单：</h5>
+                                    <ul class="list-disc list-inside text-blue-600 space-y-1">
+                                        <li>购物凭证（发票、收据、小票）</li>
+                                        <li>商品照片/视频（包括瑕疵部位）</li>
+                                        <li>与经营者的沟通记录</li>
+                                        <li>产品说明书、保修卡等</li>
+                                        <li>相关检测报告（如有）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="process-step">
+                                <h4 class="text-xl font-medium mb-2">第二步：与经营者协商</h4>
+                                <p class="text-gray-600">尝试与经营者直接沟通，说明问题并提出合理的解决方案。</p>
+                                <div class="mt-3 bg-green-50 p-4 rounded-md">
+                                    <h5 class="font-medium text-green-700 mb-2">协商技巧：</h5>
+                                    <ul class="list-disc list-inside text-green-600 space-y-1">
+                                        <li>保持冷静，理性表达诉求</li>
+                                        <li>明确指出侵权事实和法律依据</li>
+                                        <li>提出具体、合理的解决方案</li>
+                                        <li>记录协商过程（录音/截图）</li>
+                                        <li>设定合理的协商期限</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="process-step">
+                                <h4 class="text-xl font-medium mb-2">第三步：投诉举报</h4>
+                                <p class="text-gray-600">如协商不成，可向相关部门投诉举报。</p>
+                                <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-purple-50 p-4 rounded-md">
+                                        <h5 class="font-medium text-purple-700 mb-2">投诉渠道：</h5>
+                                        <ul class="list-disc list-inside text-purple-600 space-y-1">
+                                            <li>消费者协会：12315</li>
+                                            <li>市场监管部门</li>
+                                            <li>行业主管部门</li>
+                                            <li>电商平台客服（网购）</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-purple-50 p-4 rounded-md">
+                                        <h5 class="font-medium text-purple-700 mb-2">举报渠道：</h5>
+                                        <ul class="list-disc list-inside text-purple-600 space-y-1">
+                                            <li>市场监管投诉举报平台：12315</li>
+                                            <li>价格监督举报：12358</li>
+                                            <li>质量技术监督举报：12365</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="process-step">
+                                <h4 class="text-xl font-medium mb-2">第四步：法律途径</h4>
+                                <p class="text-gray-600">如投诉举报仍未解决问题，可通过法律途径维权。</p>
+                                <div class="mt-3 bg-red-50 p-4 rounded-md">
+                                    <h5 class="font-medium text-red-700 mb-2">法律途径：</h5>
+                                    <ul class="list-disc list-inside text-red-600 space-y-1">
+                                        <li>申请仲裁（如有仲裁协议）</li>
+                                        <li>向人民法院提起诉讼</li>
+                                        <li>寻求法律援助（经济困难）</li>
+                                        <li>集体诉讼（多人受害）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 维权进度追踪 -->
+            <div class="mt-16 fade-in" style="transition-delay: 0.6s;">
+                <h3 class="text-2xl font-semibold mb-6 text-center">维权进度追踪</h3>
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-8">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3cea387cd7ee4dfba1e5a497ea436dc3~tplv-a9rns2rl98-image.image?rcl=2025121617281544A347655B2AD6546A5D&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1768469339&x-signature=XL8eexK6v6V042CO3SL%2B0wQZnkk%3D" alt="维权进度追踪" class="w-full mb-6">
+                    
+                    <div class="text-center">
+                        <button id="track-progress-btn" class="btn-primary">
+                            <i class="fas fa-search mr-2"></i>追踪我的维权进度
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 权益受损评估工具 -->
+    <section id="assessment" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">权益受损评估工具</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- 评估工具介绍 -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-semibold mb-6">智能评估，精准维权</h3>
+                    <p class="text-gray-600 mb-6">通过填写以下信息，我们的AI系统将为您分析权益受损类型、程度，并提供专业的维权建议和行动方案。</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-500 flex items-center justify-center text-white">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-medium">快速识别侵权类型</h4>
+                                <p class="text-gray-600">自动分析您的情况，确定适用的法律条款</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-500 flex items-center justify-center text-white">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-medium">智能评估损失程度</h4>
+                                <p class="text-gray-600">根据您提供的信息，评估经济损失和权益损害程度</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-500 flex items-center justify-center text-white">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-medium">个性化维权建议</h4>
+                                <p class="text-gray-600">提供针对性的维权步骤和方法，提高维权成功率</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-green-500 flex items-center justify-center text-white">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-medium">全程进度追踪</h4>
+                                <p class="text-gray-600">记录维权过程，提供阶段性指导和提醒</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-info-circle text-blue-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-blue-700">
+                                    本评估工具仅供参考，不构成法律建议。复杂案件建议咨询专业律师。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 评估表单 -->
+                <div class="fade-in" style="transition-delay: 0.3s;">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/29f7a3ab33324819b2cb8a5c62c7308e~tplv-a9rns2rl98-image.image?rcl=2025121617281544A347655B2AD6546A5D&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1768469335&x-signature=Jh2FVgRG8%2BiIPpheRPYc9f2fK%2B8%3D" alt="权益受损评估工具" class="w-full mb-6 rounded-md">
+                        
+                        <!-- 步骤指示器 -->
+                        <div class="step-indicator mb-8">
+                            <div class="step active">
+                                <div class="step-line"></div>
+                                <div class="step-number">1</div>
+                                <div class="step-title">基本信息</div>
+                            </div>
+                            <div class="step">
+                                <div class="step-line"></div>
+                                <div class="step-number">2</div>
+                                <div class="step-title">侵权详情</div>
+                            </div>
+                            <div class="step">
+                                <div class="step-line"></div>
+                                <div class="step-number">3</div>
+                                <div class="step-title">证据上传</div>
+                            </div>
+                            <div class="step">
+                                <div class="step-line"></div>
+                                <div class="step-number">4</div>
+                                <div class="step-title">评估结果</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 表单 -->
+                        <form id="assessment-form" class="assessment-form">
+                            <div id="step-1" class="step-content">
+                                <div class="mb-6">
+                                    <label for="name">姓名</label>
+                                    <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="phone">联系电话</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="请输入您的联系电话" required>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="email">电子邮箱</label>
+                                    <input type="email" id="email" name="email" placeholder="请输入您的电子邮箱">
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="damage-time">受损时间</label>
+                                    <input type="date" id="damage-time" name="damage-time" required>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="damage-amount">受损金额（元）</label>
+                                    <input type="number" id="damage-amount" name="damage-amount" placeholder="请输入受损金额" min="0" step="0.01" required>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="button" id="next-step-1" class="btn-primary">
+                                        下一步 <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="step-2" class="step-content hidden">
+                                <div class="mb-6">
+                                    <label for="damage-type">权益受损类型</label>
+                                    <select id="damage-type" name="damage-type" required>
+                                        <option value="">请选择侵权类型</option>
+                                        <option value="false-advertising">虚假宣传</option>
+                                        <option value="quality-issue">质量不合格</option>
+                                        <option value="price-fraud">价格欺诈</option>
+                                        <option value="after-sales">售后服务缺失</option>
+                                        <option value="personal-info">个人信息泄露</option>
+                                        <option value="forced-transaction">强制交易</option>
+                                        <option value="refund-issue">退款问题</option>
+                                        <option value="other">其他</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="business-type">经营者类型</label>
+                                    <select id="business-type" name="business-type" required>
+                                        <option value="">请选择经营者类型</option>
+                                        <option value="physical-store">实体店铺</option>
+                                        <option value="online-shop">网店/电商平台</option>
+                                        <option value="service-provider">服务提供商</option>
+                                        <option value="manufacturer">生产厂家</option>
+                                        <option value="other">其他</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="business-name">经营者名称</label>
+                                    <input type="text" id="business-name" name="business-name" placeholder="请输入经营者名称" required>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="damage-description">侵权情况描述</label>
+                                    <textarea id="damage-description" name="damage-description" rows="5" placeholder="请详细描述侵权情况，包括时间、地点、经过等" required></textarea>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button type="button" id="prev-step-2" class="btn-secondary">
+                                        <i class="fas fa-arrow-left mr-2"></i> 上一步
+                                    </button>
+                                    <button type="button" id="next-step-2" class="btn-primary">
+                                        下一步 <i class="fas fa-arrow-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="step-3" class="step-content hidden">
+                                <div class="mb-6">
+                                    <label>证据上传</label>
+                                    <p class="text-sm text-gray-500 mb-2">请上传相关证据，如购物凭证、聊天记录、产品照片等（支持JPG、PNG、PDF格式，单个文件不超过10MB）</p>
+                                    <div class="border-2 border-dashed border-gray-300 rounded-md p-6 text-center">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                        <p class="text-gray-500 mb-2">点击或拖拽文件到此处上传</p>
+                                        <input type="file" id="evidence-upload" name="evidence-upload" multiple accept=".jpg,.jpeg,.png,.pdf" class="hidden">
+                                        <button type="button" id="upload-btn" class="btn-secondary mt-2">
+                                            <i class="fas fa-upload mr-2"></i> 选择文件
+                                        </button>
+                                    </div>
+                                    <div id="file-list" class="mt-4 space-y-2"></div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label for="other-info">其他补充信息</label>
+                                    <textarea id="other-info" name="other-info" rows="3" placeholder="请输入其他需要补充的信息"></textarea>
+                                </div>
+                                
+                                <div class="flex justify-between">
+                                    <button type="button" id="prev-step-3" class="btn-secondary">
+                                        <i class="fas fa-arrow-left mr-2"></i> 上一步
+                                    </button>
+                                    <button type="button" id="submit-assessment" class="btn-accent">
+                                        提交评估 <i class="fas fa-check ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="step-4" class="step-content hidden">
+                                <div class="text-center py-8">
+                                    <div class="inline-block p-4 rounded-full bg-green-100 text-green-500 mb-4">
+                                        <i class="fas fa-check-circle text-5xl"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-semibold mb-2">评估提交成功</h3>
+                                    <p class="text-gray-600 mb-6">我们正在分析您的情况，请稍候...</p>
+                                    
+                                    <div class="w-full bg-gray-200 rounded-full h-4 mb-6">
+                                        <div id="assessment-progress" class="bg-blue-600 h-4 rounded-full" style="width: 0%"></div>
+                                    </div>
+                                    
+                                    <p id="progress-text" class="text-gray-500">正在分析数据...</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线咨询区域 -->
+    <section id="consultation" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">互动咨询</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- AI法律助手 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-4">
+                                <i class="fas fa-robot text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-semibold">AI法律助手</h3>
+                                <p class="text-gray-600">24小时在线，即时解答您的法律问题</p>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-container mb-4" id="chat-container">
+                            <div class="chat-message ai-message">
+                                <p>您好！我是AI法律助手，可以为您解答关于消费者权益保护法的问题。请问有什么可以帮助您的？</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <input type="text" id="chat-input" class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入您的问题...">
+                            <button id="send-message" class="bg-blue-600 text-white px-6 py-2 rounded-r-lg hover:bg-blue-700 transition duration-300">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <p class="text-sm text-gray-500 mb-2">常见问题：</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="quick-question bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm hover:bg-blue-100 transition duration-300">如何维权？</button>
+                                <button class="quick-question bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm hover:bg-blue-100 transition duration-300">假货怎么索赔？</button>
+                                <button class="quick-question bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm hover:bg-blue-100 transition duration-300">网购退款规则</button>
+                                <button class="quick-question bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm hover:bg-blue-100 transition duration-300">消费者有哪些权利？</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户社区 -->
+    <section id="community" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-center mb-12">用户社区</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 主题写作挑战 -->
+                <div class="fade-in">
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="bg-blue-600 text-white p-4">
+                            <h3 class="text-xl font-semibold flex items-center">
+                                <i class="fas fa-pen-fancy mr-2"></i>
+                                权益故事分享
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-6">分享您的消费维权经历，帮助更多消费者了解维权知识，提高维权意识。</p>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="border-l-4 border-blue-500 pl-4 py-1">
+                                    <h4 class="font-medium">如何识别虚假广告？</h4>
+                                    <p class="text-sm text-gray-600">分享人：消费者小王</p>
+                                </div>
+                                <div class="border-l-4 border-blue-500 pl-4 py-1">
+                                    <h4 class="font-medium">我的网购维权成功经历</h4>
+                                    <p class="text-sm text-gray-600">分享人：网购达人</p>
+                                </div>
+                                <div class="border-l-4 border-blue-500 pl-4 py-1">
+                                    <h4 class="font-medium">家电维修陷阱大揭秘</h4>
+                                    <p class="text-sm text-gray-600">分享人：家电专家</p>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary w-full">
+                                <i class="fas fa-plus-circle mr-2"></i>分享我的故事
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品互评 -->
+                <div class="fade-in" style="transition-delay: 0.2s;">
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="bg-green-600 text-white p-4">
+                            <h3 class="text-xl font-semibold flex items-center">
+                                <i class="fas fa-comments mr-2"></i>
+                                维权经验交流
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-6">与其他消费者交流维权经验，互相提供建议和支持。</p>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h4 class="font-medium mb-2">求助：网购商品与描述不符怎么办？</h4>
+                                    <p class="text-sm text-gray-600 mb-2">我在网上购买了一款手机，收到后发现与描述的配置不符，商家拒绝退款...</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">发布于 2小时前</span>
+                                        <span class="text-blue-600 text-sm">8条回复</span>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4">
+                                    <h4 class="font-medium mb-2">分享：如何有效与商家协商解决问题</h4>
+                                    <p class="text-sm text-gray-600 mb-2">根据我的经验，与商家协商时需要注意以下几点...</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs text-gray-500">发布于 1天前</span>
+                                        <span class="text-blue-600 text-sm">15条回复</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary w-full">
+                                <i class="fas fa-plus-circle mr-2"></i>发起讨论
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 灵感问答区 -->
+                <div class="fade-in" style="transition-delay: 0.4s;">
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="bg-purple-600 text-white p-4">
+                            <h3 class="text-xl font-semibold flex items-center">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                消费提示与建议
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 mb-6">获取最新的消费提示和建议，避免消费陷阱。</p>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3">
+                                        <i class="fas fa-bell"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">警惕预付卡消费陷阱</h4>
+                                        <p class="text-sm text-gray-600">近期多地出现预付卡商家倒闭跑路现象，消费者需谨慎...</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">网购安全小贴士</h4>
+                                        <p class="text-sm text-gray-600">如何识别正规电商平台，避免钓鱼网站和诈骗...</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">信用卡消费维权指南</h4>
+                                        <p class="text-sm text-gray-600">使用信用卡消费时的权益保护和纠纷解决方法...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-primary w-full">
+                                <i class="fas fa-plus-circle mr-2"></i>查看更多提示
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 关于我们 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">关于我们</h3>
+                    <p class="text-gray-400 mb-4">我们致力于普及消费者权益保护法知识，帮助消费者了解自身权益，提高维权意识和能力。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-qq text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">首页</a></li>
+                        <li><a href="#rights" class="text-gray-400 hover:text-white transition duration-300">权益解读</a></li>
+                        <li><a href="#guide" class="text-gray-400 hover:text-white transition duration-300">维权指南</a></li>
+                        <li><a href="#assessment" class="text-gray-400 hover:text-white transition duration-300">权益评估</a></li>
+                        <li><a href="#consultation" class="text-gray-400 hover:text-white transition duration-300">在线咨询</a></li>
+                        <li><a href="#community" class="text-gray-400 hover:text-white transition duration-300">用户社区</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">18054351061</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">3250719379@qq.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">济南市长清区大学路3501号</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 订阅 -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">订阅更新</h3>
+                    <p class="text-gray-400 mb-4">订阅我们的电子报，获取最新的消费者权益保护资讯和法律解读。</p>
+                    <form class="flex">
+                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg focus:outline-none flex-1">
+                        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 消费者权益保护法普法平台. 保留所有权利.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition duration-300">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition duration-300">使用条款</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition duration-300">免责声明</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 权益详情模态框 -->
+    <div id="right-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-semibold"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="prose max-w-none"></div>
+                <div class="mt-6 flex justify-end">
+                    <button id="close-modal-btn" class="btn-secondary">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 维权进度追踪模态框 -->
+    <div id="progress-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-2xl w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-semibold">维权进度追踪</h3>
+                    <button id="close-progress-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="mb-6">
+                    <label for="case-number" class="block text-gray-700 font-medium mb-2">请输入案件编号</label>
+                    <input type="text" id="case-number" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="例如：CR20230001">
+                </div>
+                <div class="flex justify-end">
+                    <button id="search-case" class="btn-primary">
+                        <i class="fas fa-search mr-2"></i>查询
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化Three.js场景
+            initThreeScene();
+            
+            // 初始化滚动动画
+            initScrollAnimations();
+            
+            // 初始化导航菜单
+            initNavigation();
+            
+            // 初始化表单步骤
+            initFormSteps();
+            
+            // 初始化AI聊天功能
+            initAIChat();
+            
+            // 初始化模态框
+            initModals();
+            
+            // 初始化进度追踪
+            initProgressTracking();
+        });
+        
+        // Three.js背景动画
+        function initThreeScene() {
+            const canvas = document.getElementById('hero-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            const renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            
+            // 创建粒子
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 5;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.005,
+                color: 0xffffff
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 2;
+            
+            // 动画循环
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.001;
+                particlesMesh.rotation.x += 0.0005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 窗口大小调整
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // 滚动动画
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in, .scale-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+        
+        // 导航菜单
+        function initNavigation() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+            });
+            
+            closeMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+            
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                });
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // 表单步骤
+        function initFormSteps() {
+            const nextStep1 = document.getElementById('next-step-1');
+            const nextStep2 = document.getElementById('next-step-2');
+            const prevStep2 = document.getElementById('prev-step-2');
+            const prevStep3 = document.getElementById('prev-step-3');
+            const submitAssessment = document.getElementById('submit-assessment');
+            
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const step4 = document.getElementById('step-4');
+            
+            const steps = document.querySelectorAll('.step');
+            
+            nextStep1.addEventListener('click', () => {
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+                steps[0].classList.add('completed');
+                steps[1].classList.add('active');
+            });
+            
+            prevStep2.addEventListener('click', () => {
+                step2.classList.add('hidden');
+                step1.classList.remove('hidden');
+                steps[1].classList.remove('active');
+                steps[0].classList.remove('completed');
+                steps[0].classList.add('active');
+            });
+            
+            nextStep2.addEventListener('click', () => {
+                step2.classList.add('hidden');
+                step3.classList.remove('hidden');
+                steps[1].classList.add('completed');
+                steps[2].classList.add('active');
+            });
+            
+            prevStep3.addEventListener('click', () => {
+                step3.classList.add('hidden');
+                step2.classList.remove('hidden');
+                steps[2].classList.remove('active');
+                steps[1].classList.remove('completed');
+                steps[1].classList.add('active');
+            });
+            
+            submitAssessment.addEventListener('click', () => {
+                step3.classList.add('hidden');
+                step4.classList.remove('hidden');
+                steps[2].classList.add('completed');
+                steps[3].classList.add('active');
+                
+                // 模拟评估进度
+                simulateAssessmentProgress();
+            });
+            
+            // 文件上传
+            const uploadBtn = document.getElementById('upload-btn');
+            const evidenceUpload = document.getElementById('evidence-upload');
+            const fileList = document.getElementById('file-list');
+            
+            uploadBtn.addEventListener('click', () => {
+                evidenceUpload.click();
+            });
+            
+            evidenceUpload.addEventListener('change', () => {
+                fileList.innerHTML = '';
+                
+                for (let i = 0; i < evidenceUpload.files.length; i++) {
+                    const file = evidenceUpload.files[i];
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'flex items-center justify-between bg-gray-50 p-2 rounded';
+                    fileItem.innerHTML = `
+                        <div class="flex items-center">
+                            <i class="fas fa-file-${getFileExtension(file.name)} text-gray-500 mr-2"></i>
+                            <span class="text-sm truncate max-w-[200px]">${file.name}</span>
+                        </div>
+                        <button type="button" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    fileList.appendChild(fileItem);
+                }
+            });
+        }
+        
+        // 获取文件扩展名
+        function getFileExtension(filename) {
+            const parts = filename.split('.');
+            const extension = parts[parts.length - 1].toLowerCase();
+            
+            if (['jpg', 'jpeg'].includes(extension)) return 'image';
+            if (extension === 'png') return 'image';
+            if (extension === 'pdf') return 'pdf';
+            return 'file';
+        }
+        
+        // 模拟评估进度
+        function simulateAssessmentProgress() {
+            const progressBar = document.getElementById('assessment-progress');
+            const progressText = document.getElementById('progress-text');
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress < 30) {
+                    progressText.textContent = '正在分析数据...';
+                } else if (progress < 60) {
+                    progressText.textContent = '正在评估侵权类型...';
+                } else if (progress < 90) {
+                    progressText.textContent = '正在生成维权建议...';
+                } else {
+                    progressText.textContent = '评估完成！';
+                    clearInterval(interval);
+                    
+                    setTimeout(() => {
+                        alert('评估完成！您的维权建议已生成，请查看您的邮箱获取详细报告。');
+                        
+                        // 重置表单
+                        document.getElementById('assessment-form').reset();
+                        document.getElementById('step-4').classList.add('hidden');
+                        document.getElementById('step-1').classList.remove('hidden');
+                        
+                        const steps = document.querySelectorAll('.step');
+                        steps.forEach(step => {
+                            step.classList.remove('active', 'completed');
+                        });
+                        steps[0].classList.add('active');
+                        
+                        progressBar.style.width = '0%';
+                    }, 1000);
+                }
+            }, 200);
+        }
+        
+        // AI聊天功能
+        function initAIChat() {
+            const chatInput = document.getElementById('chat-input');
+            const sendMessage = document.getElementById('send-message');
+            const chatContainer = document.getElementById('chat-container');
+            const quickQuestions = document.querySelectorAll('.quick-question');
+            
+            // 预设问答
+            const qaDatabase = {
+                '如何维权？': '维权的基本步骤包括：1. 收集证据（购物凭证、聊天记录等）；2. 与经营者协商；3. 向消费者协会或相关部门投诉；4. 如协商不成，可通过仲裁或诉讼解决。具体维权方法可查看我们的维权指南部分。',
+                '假货怎么索赔？': '购买到假货时，您可以：1. 保留购物凭证和商品；2. 要求经营者退款并赔偿损失；3. 根据《消费者权益保护法》第五十五条，经营者提供商品有欺诈行为的，应当按照消费者的要求增加赔偿其受到的损失，增加赔偿的金额为消费者购买商品的价款或者接受服务的费用的三倍。',
+                '网购退款规则': '网购退款规则主要有：1. 7天无理由退货（除部分特殊商品外）；2. 商品质量问题可要求退款并赔偿；3. 退款金额应包括商品价款和运费；4. 经营者应当自收到退回商品之日起七日内返还消费者支付的商品价款。',
+                '消费者有哪些权利？': '根据《消费者权益保护法》，消费者享有九大权利：安全保障权、知悉真情权、自主选择权、公平交易权、依法求偿权、依法结社权、求教获知权、维护尊严权和监督批评权。您可以在我们的权益解读部分了解详细内容。'
+            };
+            
+            // 发送消息
+            function sendChatMessage(message) {
+                if (!message.trim()) return;
+                
+                // 添加用户消息
+                const userMessageDiv = document.createElement('div');
+                userMessageDiv.className = 'chat-message user-message';
+                userMessageDiv.innerHTML = `<p>${message}</p>`;
+                chatContainer.appendChild(userMessageDiv);
+                
+                // 清空输入框
+                chatInput.value = '';
+                
+                // 滚动到底部
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // 模拟AI思考
+                setTimeout(() => {
+                    // 添加AI回复
+                    const aiMessageDiv = document.createElement('div');
+                    aiMessageDiv.className = 'chat-message ai-message';
+                    
+                    // 检查是否有预设回答
+                    let response = '抱歉，我暂时无法回答这个问题。请尝试其他问题，或咨询我们的专业律师。';
+                    
+                    for (const [question, answer] of Object.entries(qaDatabase)) {
+                        if (message.includes(question) || question.includes(message)) {
+                            response = answer;
+                            break;
+                        }
+                    }
+                    
+                    aiMessageDiv.innerHTML = `<p>${response}</p>`;
+                    chatContainer.appendChild(aiMessageDiv);
+                    
+                    // 滚动到底部
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+            
+            // 发送按钮点击事件
+            sendMessage.addEventListener('click', () => {
+                sendChatMessage(chatInput.value);
+            });
+            
+            // 输入框回车事件
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendChatMessage(chatInput.value);
+                }
+            });
+            
+            // 快速问题点击事件
+            quickQuestions.forEach(button => {
+                button.addEventListener('click', () => {
+                    sendChatMessage(button.textContent);
+                });
+            });
+        }
+        
+        // 模态框
+        function initModals() {
+            const rightDetailModal = document.getElementById('right-detail-modal');
+            const closeModal = document.getElementById('close-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            // 关闭模态框
+            closeModal.addEventListener('click', () => {
+                rightDetailModal.classList.add('hidden');
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                rightDetailModal.classList.add('hidden');
+            });
+            
+            // 点击模态框外部关闭
+            rightDetailModal.addEventListener('click', (e) => {
+                if (e.target === rightDetailModal) {
+                    rightDetailModal.classList.add('hidden');
+                }
+            });
+            
+            // 权益详情数据
+            window.rightDetails = {
+                '安全保障权': {
+                    title: '安全保障权',
+                    content: `
+                        <p class="mb-4">消费者在购买、使用商品和接受服务时享有人身、财产安全不受损害的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第七条规定："消费者在购买、使用商品和接受服务时享有人身、财产安全不受损害的权利。消费者有权要求经营者提供的商品和服务，符合保障人身、财产安全的要求。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>经营者应当保证其提供的商品或服务符合保障人身、财产安全的要求</li>
+                            <li>对可能危及人身、财产安全的商品和服务，应当向消费者作出真实的说明和明确的警示</li>
+                            <li>说明和标明正确使用商品或者接受服务的方法以及防止危害发生的方法</li>
+                            <li>经营者发现其提供的商品或者服务存在缺陷，有危及人身、财产安全危险的，应当立即向有关行政部门报告和告知消费者，并采取停止销售、警示、召回、无害化处理、销毁、停止生产或者服务等措施</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">常见侵权行为</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>销售不符合安全标准的商品</li>
+                            <li>提供存在安全隐患的服务</li>
+                            <li>未对危险商品作出警示说明</li>
+                            <li>发现商品缺陷后未及时采取召回等措施</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>保留购物凭证和商品</li>
+                            <li>拍照或录像记录安全隐患</li>
+                            <li>及时与经营者沟通，要求解决问题</li>
+                            <li>如造成人身或财产损害，应及时就医或报警，并保留相关证据</li>
+                            <li>向消费者协会或市场监管部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '知悉真情权': {
+                    title: '知悉真情权',
+                    content: `
+                        <p class="mb-4">消费者有权知悉其购买、使用的商品或者接受的服务的真实情况。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第八条规定："消费者享有知悉其购买、使用的商品或者接受的服务的真实情况的权利。消费者有权根据商品或者服务的不同情况，要求经营者提供商品的价格、产地、生产者、用途、性能、规格、等级、主要成份、生产日期、有效期限、检验合格证明、使用方法说明书、售后服务，或者服务的内容、规格、费用等有关情况。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权要求经营者提供商品或服务的全面、真实信息</li>
+                            <li>经营者应当提供的信息包括：价格、产地、生产者、用途、性能、规格、等级、主要成份、生产日期、有效期限、检验合格证明、使用方法说明书、售后服务等</li>
+                            <li>经营者提供的信息应当真实、准确，不得作虚假或引人误解的宣传</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">常见侵权行为</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>虚假宣传，夸大产品功效</li>
+                            <li>隐瞒商品缺陷或瑕疵</li>
+                            <li>不提供或提供虚假的产品信息</li>
+                            <li>使用模糊、误导性的语言描述商品</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>购买前仔细阅读商品说明和标签</li>
+                            <li>保留经营者的宣传资料、广告等证据</li>
+                            <li>对重要信息进行录音或截图</li>
+                            <li>发现虚假信息后及时与经营者沟通</li>
+                            <li>向消费者协会或市场监管部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '自主选择权': {
+                    title: '自主选择权',
+                    content: `
+                        <p class="mb-4">消费者享有自主选择商品或者服务的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第九条规定："消费者享有自主选择商品或者服务的权利。消费者有权自主选择提供商品或者服务的经营者，自主选择商品品种或者服务方式，自主决定购买或者不购买任何一种商品、接受或者不接受任何一项服务。消费者在自主选择商品或者服务时，有权进行比较、鉴别和挑选。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权自主选择经营者</li>
+                            <li>消费者有权自主选择商品品种或服务方式</li>
+                            <li>消费者有权自主决定是否购买商品或接受服务</li>
+                            <li>消费者有权对商品或服务进行比较、鉴别和挑选</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">常见侵权行为</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>强制交易，强迫消费者购买商品或接受服务</li>
+                            <li>搭售商品，将不需要的商品捆绑销售</li>
+                            <li>限制消费者选择，指定购买特定商品</li>
+                            <li>歧视消费者，对不同消费者提供不同待遇</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>了解自己的选择权，拒绝强制交易</li>
+                            <li>保留强制交易的证据，如录音、录像等</li>
+                            <li>向经营者提出异议，要求停止侵权行为</li>
+                            <li>向消费者协会或市场监管部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '公平交易权': {
+                    title: '公平交易权',
+                    content: `
+                        <p class="mb-4">消费者享有公平交易的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十条规定："消费者享有公平交易的权利。消费者在购买商品或者接受服务时，有权获得质量保障、价格合理、计量正确等公平交易条件，有权拒绝经营者的强制交易行为。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权获得质量保障的商品或服务</li>
+                            <li>消费者有权获得价格合理的商品或服务</li>
+                            <li>消费者有权获得计量正确的商品</li>
+                            <li>消费者有权拒绝经营者的强制交易行为</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">常见侵权行为</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>销售质量不合格的商品</li>
+                            <li>价格欺诈，哄抬物价</li>
+                            <li>短斤少两，计量不准确</li>
+                            <li>强制交易，强迫消费者购买商品或接受服务</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>购买前检查商品质量和计量</li>
+                            <li>保留购物凭证和商品</li>
+                            <li>对价格欺诈、短斤少两等行为进行录音或拍照</li>
+                            <li>向经营者提出异议，要求解决问题</li>
+                            <li>向消费者协会或市场监管部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '依法求偿权': {
+                    title: '依法求偿权',
+                    content: `
+                        <p class="mb-4">消费者因购买、使用商品或者接受服务受到人身、财产损害的，享有依法获得赔偿的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十一条规定："消费者因购买、使用商品或者接受服务受到人身、财产损害的，享有依法获得赔偿的权利。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者因商品缺陷造成人身、财产损害的，有权要求赔偿</li>
+                            <li>消费者因服务质量问题造成人身、财产损害的，有权要求赔偿</li>
+                            <li>消费者因经营者欺诈行为造成损失的，有权要求三倍赔偿</li>
+                            <li>消费者因经营者明知商品或服务存在缺陷仍提供造成严重损害的，有权要求惩罚性赔偿</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">赔偿范围</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>财产损失赔偿：包括直接损失和间接损失</li>
+                            <li>人身损害赔偿：包括医疗费、护理费、交通费等为治疗和康复支出的合理费用，以及因误工减少的收入</li>
+                            <li>精神损害赔偿：造成严重精神损害的，有权要求精神损害赔偿</li>
+                            <li>惩罚性赔偿：经营者有欺诈行为的，可要求三倍赔偿；明知缺陷仍提供造成严重损害的，可要求二倍以下惩罚性赔偿</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>保留购物凭证、商品和相关证据</li>
+                            <li>及时就医或维修，并保留相关费用凭证</li>
+                            <li>与经营者协商解决，提出合理的赔偿要求</li>
+                            <li>向消费者协会或相关部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '依法结社权': {
+                    title: '依法结社权',
+                    content: `
+                        <p class="mb-4">消费者享有依法成立维护自身合法权益的社会组织的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十二条规定："消费者享有依法成立维护自身合法权益的社会组织的权利。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权依法成立消费者组织</li>
+                            <li>消费者组织可以维护消费者的合法权益</li>
+                            <li>消费者组织可以对商品和服务进行社会监督</li>
+                            <li>消费者组织可以为消费者提供消费信息和咨询服务</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">消费者组织的职责</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>向消费者提供消费信息和咨询服务</li>
+                            <li>参与有关行政部门对商品和服务的监督、检查</li>
+                            <li>就有关消费者合法权益的问题，向有关行政部门反映、查询，提出建议</li>
+                            <li>受理消费者的投诉，并对投诉事项进行调查、调解</li>
+                            <li>投诉事项涉及商品和服务质量问题的，可以委托具备资格的鉴定人鉴定</li>
+                            <li>就损害消费者合法权益的行为，支持受损害的消费者提起诉讼</li>
+                            <li>对损害消费者合法权益的行为，通过大众传播媒介予以揭露、批评</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">如何利用结社权</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>加入当地消费者协会</li>
+                            <li>参与消费者组织的活动</li>
+                            <li>通过消费者组织反映问题和诉求</li>
+                            <li>利用消费者组织提供的资源和服务</li>
+                        </ol>
+                    `
+                },
+                '求教获知权': {
+                    title: '求教获知权',
+                    content: `
+                        <p class="mb-4">消费者享有获得有关消费和消费者权益保护方面的知识的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十三条规定："消费者享有获得有关消费和消费者权益保护方面的知识的权利。消费者应当努力掌握所需商品或者服务的知识和使用技能，正确使用商品，提高自我保护意识。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权获得消费知识</li>
+                            <li>消费者有权获得消费者权益保护知识</li>
+                            <li>消费者应当努力掌握所需商品或服务的知识和使用技能</li>
+                            <li>消费者应当正确使用商品，提高自我保护意识</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">获取消费知识的途径</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>通过消费者组织获取消费信息和咨询服务</li>
+                            <li>通过政府部门网站获取消费者权益保护知识</li>
+                            <li>通过媒体获取消费知识和维权案例</li>
+                            <li>通过参加消费者教育活动获取知识</li>
+                            <li>通过阅读相关书籍和资料获取知识</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">提高自我保护意识的方法</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>学习消费者权益保护法律法规</li>
+                            <li>了解常见的消费陷阱和欺诈手段</li>
+                            <li>掌握正确的消费方法和维权途径</li>
+                            <li>提高识别假冒伪劣商品的能力</li>
+                            <li>养成保留购物凭证的习惯</li>
+                        </ol>
+                    `
+                },
+                '维护尊严权': {
+                    title: '维护尊严权',
+                    content: `
+                        <p class="mb-4">消费者在购买、使用商品和接受服务时，享有人格尊严、民族风俗习惯得到尊重的权利，享有个人信息依法得到保护的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十四条规定："消费者在购买、使用商品和接受服务时，享有人格尊严、民族风俗习惯得到尊重的权利，享有个人信息依法得到保护的权利。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者的人格尊严不受侵犯</li>
+                            <li>消费者的民族风俗习惯应当得到尊重</li>
+                            <li>消费者的个人信息依法受到保护</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">常见侵权行为</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>侮辱、诽谤消费者</li>
+                            <li>搜查消费者的身体或携带的物品</li>
+                            <li>侵犯消费者的隐私</li>
+                            <li>泄露、出售消费者个人信息</li>
+                            <li>不尊重消费者的民族风俗习惯</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">维权建议</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>对侵犯人格尊严的行为进行录音或录像</li>
+                            <li>要求经营者停止侵权行为并赔礼道歉</li>
+                            <li>向消费者协会或相关部门投诉</li>
+                            <li>必要时通过法律途径要求赔偿损失</li>
+                            <li>对于个人信息泄露，可要求经营者删除相关信息并赔偿损失</li>
+                        </ol>
+                    `
+                },
+                '监督批评权': {
+                    title: '监督批评权',
+                    content: `
+                        <p class="mb-4">消费者享有对商品和服务以及保护消费者权益工作进行监督的权利。</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">法律依据</h4>
+                        <p class="mb-4">《消费者权益保护法》第十五条规定："消费者享有对商品和服务以及保护消费者权益工作进行监督的权利。消费者有权检举、控告侵害消费者权益的行为和国家机关及其工作人员在保护消费者权益工作中的违法失职行为，有权对保护消费者权益工作提出批评、建议。"</p>
+                        
+                        <h4 class="text-xl font-semibold mb-2">具体内容</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>消费者有权对商品和服务进行监督</li>
+                            <li>消费者有权对保护消费者权益工作进行监督</li>
+                            <li>消费者有权检举、控告侵害消费者权益的行为</li>
+                            <li>消费者有权检举、控告国家机关及其工作人员在保护消费者权益工作中的违法失职行为</li>
+                            <li>消费者有权对保护消费者权益工作提出批评、建议</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">行使监督权的方式</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>向消费者协会或相关部门投诉、举报</li>
+                            <li>通过媒体曝光侵害消费者权益的行为</li>
+                            <li>参与消费者满意度调查</li>
+                            <li>对经营者的服务进行评价</li>
+                            <li>对政府部门的消费者权益保护工作提出建议</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold mb-2">监督举报渠道</h4>
+                        <ol class="list-decimal list-inside mb-4 space-y-2">
+                            <li>消费者协会投诉热线：12315</li>
+                            <li>市场监管投诉举报平台：12315</li>
+                            <li>价格监督举报：12358</li>
+                            <li>质量技术监督举报：12365</li>
+                            <li>食品药品投诉举报：12331</li>
+                            <li>网络不良与垃圾信息举报：12321</li>
+                        </ol>
+                    `
+                }
+            };
+        }
+        
+        // 显示权益详情
+        function showRightDetail(rightName) {
+            const modal = document.getElementById('right-detail-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            const detail = window.rightDetails[rightName];
+            
+            if (detail) {
+                modalTitle.textContent = detail.title;
+                modalContent.innerHTML = detail.content;
+                modal.classList.remove('hidden');
+            }
+        }
+        
+        // 进度追踪
+        function initProgressTracking() {
+            const trackProgressBtn = document.getElementById('track-progress-btn');
+            const progressModal = document.getElementById('progress-modal');
+            const closeProgressModal = document.getElementById('close-progress-modal');
+            const searchCase = document.getElementById('search-case');
+            
+            trackProgressBtn.addEventListener('click', () => {
+                progressModal.classList.remove('hidden');
+            });
+            
+            closeProgressModal.addEventListener('click', () => {
+                progressModal.classList.add('hidden');
+            });
+            
+            progressModal.addEventListener('click', (e) => {
+                if (e.target === progressModal) {
+                    progressModal.classList.add('hidden');
+                }
+            });
+            
+            searchCase.addEventListener('click', () => {
+                const caseNumber = document.getElementById('case-number').value;
+                
+                if (!caseNumber.trim()) {
+                    alert('请输入案件编号');
+                    return;
+                }
+                
+                // 模拟查询结果
+                alert('案件查询功能正在开发中，敬请期待！');
+                progressModal.classList.add('hidden');
+            });
+        }
+    </script>
+</body>
+</html>
